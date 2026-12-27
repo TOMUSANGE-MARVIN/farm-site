@@ -1,5 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { CONTACT_EMAIL, CONTACT_PHONE, SIGN_IN, SIGN_UP, SOCIAL } from '../config'
+import { SOLUTIONS } from '../data/solutions'
 
 export default function Footer() {
   return (
@@ -11,10 +13,16 @@ export default function Footer() {
             <div className="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="100ms">
               <div className="footer-widget__column footer-widget__about"><br />
                 <div className="footer-widget__title-box">
-                  <h3 className="footer-widget__title">Futz Agro Farms</h3>
+                  <h3 className="footer-widget__title sf-logo">
+                    <img src="/smartfarm-mark.svg" alt="" width="30" height="30" />
+                    <span>Smart<b>Farm</b></span>
+                  </h3>
                 </div>
-<div className="footer-widget__about-text-box">
-                  <p className="footer-widget__about-text">Discover the Finest Organic Produce and Meat</p>
+                <div className="footer-widget__about-text-box">
+                  <p className="footer-widget__about-text">Farm management software for livestock, crops, greenhouses and the books. Built in Uganda for East African farms.</p>
+                </div>
+                <div className="sf-footer-cta">
+                  <a href={SIGN_UP} className="thm-btn">Start free <i><span>&#8594;</span></i></a>
                 </div>
               </div>
             </div>
@@ -24,11 +32,23 @@ export default function Footer() {
                   <h3 className="footer-widget__title">Explore</h3>
                 </div>
                 <ul className="footer-widget__Explore-list list-unstyled">
-                  <li><Link to="/">Home</Link></li>
                   <li><Link to="/about">About</Link></li>
-                  <li><Link to="/services">Our Services</Link></li>
-                  <li><Link to="/our-farms">Our Farms</Link></li>
+                  <li><Link to="/features">Features</Link></li>
+                  <li><Link to="/pricing">Pricing</Link></li>
                   <li><Link to="/contact">Contact</Link></li>
+                  <li><a href={SIGN_IN}>Sign in</a></li>
+                </ul>
+              </div>
+            </div>
+            <div className="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="300ms">
+              <div className="footer-widget__column footer-widget__Explore"><br />
+                <div className="footer-widget__title-box">
+                  <h3 className="footer-widget__title">Solutions</h3>
+                </div>
+                <ul className="footer-widget__Explore-list list-unstyled">
+                  {SOLUTIONS.map((s) => (
+                    <li key={s.slug}><Link to={`/solutions/${s.slug}`}>{s.title}</Link></li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -40,39 +60,20 @@ export default function Footer() {
                 <ul className="footer-widget__Contact-list list-unstyled">
                   <li>
                     <div className="icon"><span>&#8982;</span></div>
-                    <div className="text"><p>Plot 45, Entebbe Road, Wakiso District, Uganda</p></div>
+                    <div className="text"><p>Made in Uganda for farms across East Africa</p></div>
                   </li>
-                  <li>
-                    <div className="icon"><span>&#9990;</span></div>
-                    <div className="text"><p><a href="tel:+256700123456">+256 700 123 456</a></p></div>
-                  </li>
+                  {CONTACT_PHONE && (
+                    <li>
+                      <div className="icon"><span>&#9990;</span></div>
+                      <div className="text"><p><a href={`tel:${CONTACT_PHONE.replace(/\s/g, '')}`}>{CONTACT_PHONE}</a></p></div>
+                    </li>
+                  )}
                   <li>
                     <div className="icon"><span>&#x2709;</span></div>
                     <div className="text">
-                      <a href="mailto:info@futzagrofarms.co.ug">info@futzagrofarms.co.ug</a>
+                      {CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <Link to="/contact">Send us a message</Link>}
                     </div>
                   </li>
-                </ul>
-              </div>
-            </div>
-            <div className="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="300ms">
-              <div className="footer-widget__column footer-widget__news"><br />
-                <div className="footer-widget__title-box">
-                  <h3 className="footer-widget__title">News</h3>
-                </div>
-                <ul className="footer-widget__news-list list-unstyled">
-                  <div className="col-xl-4 col-lg-12">
-                    <iframe
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.6573!2d32.5811!3d0.3136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbc0f8f5e1e1b%3A0x5a6e3f2e9b1c4a7d!2sWakiso%2C%20Uganda!5e0!3m2!1sen!2sug!4v1700000000000!5m2!1sen!2sug"
-                      width="400"
-                      height="300"
-                      style={{ border: 0 }}
-                      allowFullScreen=""
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      title="Location Map"
-                    ></iframe>
-                  </div>
                 </ul>
               </div>
             </div>
@@ -84,11 +85,12 @@ export default function Footer() {
           <div className="row">
             <div className="col-xl-12">
               <div className="site-footer__bottom-inner">
-                <p className="site-footer__bottom-text">© Copyright 2026 by Futz Agro Farms</p>
-                <div className="site-footer__social">
-                  <a href="https://www.facebook.com/share/19xMhRyVS8/" className="fa fa-facebook"></a>
-                  <a href="https://www.instagram.com/innova_tech._?utm_source=qr&igsh=MXdpaHdkZ3BsaHpyeQ==" className="fa fa-instagram"></a>
-                </div>
+                <p className="site-footer__bottom-text">© Copyright {new Date().getFullYear()} SmartFarm</p>
+                {SOCIAL.length > 0 && (
+                  <div className="site-footer__social">
+                    {SOCIAL.map((s) => <a key={s.href} href={s.href} className={s.icon} aria-label={s.label}></a>)}
+                  </div>
+                )}
               </div>
             </div>
           </div>

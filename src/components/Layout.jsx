@@ -262,6 +262,10 @@ export default function Layout() {
   const location = useLocation()
 
   useEffect(() => {
+    if (!location.hash) window.scrollTo(0, 0)
+  }, [location.pathname, location.hash])
+
+  useEffect(() => {
     // Small delay so React has finished rendering DOM
     const timer = setTimeout(() => {
       initPlugins()

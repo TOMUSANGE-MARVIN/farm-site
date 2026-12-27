@@ -1,5 +1,30 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { SIGN_UP } from '../config'
+import { SectionTitle, ThmBtn } from '../components/ui'
+import ContactForm from '../components/ContactForm'
+import { SOLUTIONS } from '../data/solutions'
+
+const SLIDES = [
+  {
+    bg: '/assets/images/backgrounds/COVID-19-crisis-offers-opportunities-to-upgrade-Indian-agriculture.jpg',
+    sub: 'Farm management software for East Africa',
+    title: 'SmartFarm',
+  },
+  {
+    bg: '/assets/images/backgrounds/page-header-bg.jpg',
+    sub: 'herds, flocks, health and production records',
+    title: 'Livestock',
+  },
+  {
+    bg: '/assets/images/backgrounds/biotechnology-woman-engineer-examining-plants-disease.jpg',
+    sub: 'climate targets, sensors and equipment',
+    title: 'Greenhouses',
+  },
+]
+
+const MODULES_LEFT = ['Livestock records', 'Crop cycles and harvests', 'Stores and stock', 'Tasks and alerts', 'Greenhouse climate']
+const MODULES_RIGHT = ['Equipment control', 'AI camera monitoring', 'Sales and invoices', 'Purchases and expenses', 'Reports and trials']
 
 export default function Home() {
   return (
@@ -8,54 +33,25 @@ export default function Home() {
       <section className="main-slider clearfix">
         <div className="swiper-container thm-swiper__slider" data-swiper-options='{"slidesPerView": 1, "loop": true, "effect": "fade", "pagination": {"el": "#main-slider-pagination", "type": "bullets", "clickable": true}, "navigation": {"nextEl": "#main-slider__swiper-button-next", "prevEl": "#main-slider__swiper-button-prev"}, "autoplay": {"delay": 5000}}'>
           <div className="swiper-wrapper">
-            <div className="swiper-slide">
-              <div className="image-layer" style={{ backgroundImage: 'url(/assets/images/backgrounds/b2.webp)' }}></div>
-              <div className="container">
-                <div className="row">
-                  <div className="col-xl-12">
-                    <div className="main-slider__content">
-                      <p className="main-slider__sub-title">We are Producing Natural Products</p>
-                      <h2 className="main-slider__title">Farming</h2>
-                      <div className="main-slider__btn-box">
-                        <Link to="/about" className="thm-btn main-slider__btn">Discover More <i><span>&#8594;</span></i></Link>
+            {SLIDES.map((s) => (
+              <div className="swiper-slide" key={s.title}>
+                <div className="image-layer" style={{ backgroundImage: `url(${s.bg})` }}></div>
+                <div className="container">
+                  <div className="row">
+                    <div className="col-xl-12">
+                      <div className="main-slider__content">
+                        <p className="main-slider__sub-title">{s.sub}</p>
+                        <h2 className="main-slider__title">{s.title}</h2>
+                        <div className="main-slider__btn-box sf-slider-btns">
+                          <a href={SIGN_UP} className="thm-btn main-slider__btn">Start Free <i><span>&#8594;</span></i></a>
+                          <Link to="/features" className="thm-btn main-slider__btn sf-btn-light">See Features <i><span>&#8594;</span></i></Link>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div className="swiper-slide">
-              <div className="image-layer" style={{ backgroundImage: 'url(/assets/images/backgrounds/b3.jpg)' }}></div>
-              <div className="container">
-                <div className="row">
-                  <div className="col-xl-12">
-                    <div className="main-slider__content">
-                      <p className="main-slider__sub-title">organic fish and meat farms</p>
-                      <h2 className="main-slider__title">Fish and Meat</h2>
-                      <div className="main-slider__btn-box">
-                        <Link to="/about" className="thm-btn main-slider__btn">Discover More <i><span>&#8594;</span></i></Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="swiper-slide">
-              <div className="image-layer" style={{ backgroundImage: 'url(/assets/images/backgrounds/b1.jpg)' }}></div>
-              <div className="container">
-                <div className="row">
-                  <div className="col-xl-12">
-                    <div className="main-slider__content">
-                      <p className="main-slider__sub-title">organic fruits and vegetables</p>
-                      <h2 className="main-slider__title">Agriculture</h2>
-                      <div className="main-slider__btn-box">
-                        <Link to="/about" className="thm-btn main-slider__btn">Discover More <i><span>&#8594;</span></i></Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
           <div className="swiper-pagination" id="main-slider-pagination"></div>
           <div className="main-slider__nav">
@@ -79,17 +75,16 @@ export default function Home() {
           <div className="row">
             <div className="col-xl-6">
               <div className="about-one__left">
-                <div className="section-title text-left">
-                  <span className="section-title__tagline">Discover Futz Agro Farms</span>
-                  <h2 className="section-title__title">Futz Agro Farms is a holistic organic farming venture in Uganda.</h2>
-                  <div className="section-title__icon">
-                    <img src="/assets/images/icon/section-title-icon-1.png" alt="" />
-                  </div>
-                </div>
-                <p className="mb-4" style={{ textAlign: 'justify' }}>Futz Agro Farms is a leading organic farming enterprise based in Wakiso District, Uganda. Nestled in the fertile heartland of East Africa, we cultivate a diverse range of fruits, vegetables, and livestock using sustainable, eco-friendly practices. Our mission is to provide fresh, healthy, and organically grown produce to families across Uganda and beyond, while supporting rural communities and protecting our natural environment.</p>
+                <SectionTitle tagline="Discover SmartFarm" title="One place to run every farm you manage." />
+                <p className="mb-4" style={{ textAlign: 'justify' }}>SmartFarm brings your animals, crops, greenhouses, stores and money into one system that the whole team can use from a phone or a computer. The herder records milk at the parlour, the store keeper issues feed, the agronomist watches the greenhouse climate and the owner sees it all add up, on one farm or across many.</p>
+                <ul className="list-unstyled sf-checks">
+                  <li><span className="fa fa-check"></span>Free for one farm and five people</li>
+                  <li><span className="fa fa-check"></span>No card needed and no trial that runs out</li>
+                  <li><span className="fa fa-check"></span>Export your records to CSV whenever you like</li>
+                </ul>
                 <div className="about-one__btn-and-ceo">
                   <div className="about-one__btn-box">
-                    <Link to="/about" className="thm-btn about-one__btn">About More <i><span>&#8594;</span></i></Link>
+                    <ThmBtn to="/about" className="about-one__btn">About More</ThmBtn>
                   </div>
                 </div>
               </div>
@@ -112,8 +107,39 @@ export default function Home() {
       {/*About One End*/}
 
       {/*Services One Start*/}
-      <div className="services-one__bg" style={{ backgroundImage: 'url(/assets/images/shapes/services-one-shape-1.png)' }}></div>
-      <div className="container py-lg-5 py-md-3">
+      <section className="services-one">
+        <div className="services-one__bg" style={{ backgroundImage: 'url(/assets/images/shapes/services-one-shape-1.png)' }}></div>
+        <div className="container">
+          <SectionTitle tagline="Who It's For" title="Built for every kind of farm" align="center" />
+          <div className="row">
+            {SOLUTIONS.slice(0, 3).map((s, i) => (
+              <div className="col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay={`${(i + 1) * 100}ms`} key={s.slug}>
+                <div className="services-one__single">
+                  <div className="services-one__img-box">
+                    <div className="services-one__img">
+                      <img src={s.card} alt="" />
+                    </div>
+                    <div className="services-one__icon">
+                      <span><img src={s.icon} alt="" className="sf-icon-img" /></span>
+                    </div>
+                  </div>
+                  <div className="services-one__content">
+                    <h3 className="services-one__title"><Link to={`/solutions/${s.slug}`}>{s.title}</Link></h3>
+                    <p className="services-one__text">{s.short}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="text-center">
+            <ThmBtn to="/solutions">All Solutions</ThmBtn>
+          </div>
+        </div>
+      </section>
+      {/*Services One End*/}
+
+      {/*What We Do Start*/}
+      <div className="container py-lg-5 py-md-3 sf-what">
         <div className="row align-items-center">
           <div className="col-xl-6">
             <div className="about-three__left">
@@ -144,35 +170,22 @@ export default function Home() {
           </div>
           <div className="col-xl-6">
             <div className="about-three__right">
-              <div className="section-title text-left">
-                <span className="section-title__tagline">What We're Doing</span>
-                <h2 className="section-title__title">The Services We Deliver</h2>
-                <div className="section-title__icon">
-                  <img src="/assets/images/icon/section-title-icon-1.png" alt="" />
-                </div>
+              <SectionTitle tagline="What SmartFarm Does" title="Every part of the farm, connected" />
+              <p className="mb-4" style={{ textAlign: 'justify' }}>Each part works on its own, and together they share the same numbers. Feed issued to a herd comes out of the store, milk sold to the collection centre goes on an invoice, and a sensor reading outside its range becomes an alert that can turn into a task.</p>
+              <div className="row g-3 sf-modules">
+                <ul className="col-sm-6 list-unstyled">
+                  {MODULES_LEFT.map((m) => <li key={m}><span className="fa fa-check"></span>{m}</li>)}
+                </ul>
+                <ul className="col-sm-6 list-unstyled">
+                  {MODULES_RIGHT.map((m) => <li key={m}><span className="fa fa-check"></span>{m}</li>)}
+                </ul>
               </div>
-              <p className="mb-4" style={{ textAlign: 'justify' }}>At Futz Agro Farms we harness Uganda's rich tropical climate, fertile red soils, and abundant water resources to deliver the finest organic produce. From our lush banana plantations and mango orchards to our thriving fish ponds and poultry units, every product is raised with care and delivered fresh to your table.</p>
-              <div className="row g-3" data-aos="fade-right">
-                <div className="col-sm-6 wow zoomIn" data-wow-delay="0.3s">
-                  <li><span className="fa fa-check" style={{ color: 'white' }}></span>Coconut Estate</li>
-                  <li><span className="fa fa-check" style={{ color: 'white' }}></span>Papaya Field</li>
-                  <li><span className="fa fa-check" style={{ color: 'white' }}></span>Mango Orchard</li>
-                  <li><span className="fa fa-check" style={{ color: 'white' }}></span>Guava Garden</li>
-                  <li><span className="fa fa-check" style={{ color: 'white' }}></span>Passion Fruit Grove</li>
-                </div>
-                <div className="col-sm-6 wow zoomIn" data-wow-delay="0.6s">
-                  <li><span className="fa fa-check" style={{ color: 'white' }}></span>Cassava Plantation</li>
-                  <li><span className="fa fa-check" style={{ color: 'white' }}></span>Banana Orchard</li>
-                  <li><span className="fa fa-check" style={{ color: 'white' }}></span>Fishery</li>
-                  <li><span className="fa fa-check" style={{ color: 'white' }}></span>Goat Ranch</li>
-                  <li><span className="fa fa-check" style={{ color: 'white' }}></span>Poultry Ranch</li>
-                </div>
-              </div>
+              <ThmBtn to="/features" className="mt-4">Explore Features</ThmBtn>
             </div>
           </div>
         </div>
       </div>
-      {/*Services One End*/}
+      {/*What We Do End*/}
 
       {/*Brand One Start*/}
       <section className="brand-one">
@@ -180,7 +193,7 @@ export default function Home() {
           <div className="container">
             <div className="row">
               <div className="col-xl-12">
-                <div className="brand-one__carousel thm-owl__carousel owl-theme owl-carousel" data-owl-options='{"margin": 0,"smartSpeed": 700,"loop":true,"autoplay": 6000,"nav":false,"dots":false,"navText": ["<span class=\"fa fa-angle-left\"></span>","<span class=\"fa fa-angle-right\"></span>"],"responsive":{"0":{"items":1},"600":{"items":2},"800":{"items":3},"1024":{"items": 4},"1200":{"items": 5}}}'>
+                <div className="brand-one__carousel thm-owl__carousel owl-theme owl-carousel" data-owl-options='{"margin": 0,"smartSpeed": 700,"loop":true,"autoplay": 6000,"nav":false,"dots":false,"responsive":{"0":{"items":1},"600":{"items":2},"800":{"items":3},"1024":{"items": 4},"1200":{"items": 5}}}'>
                   <div className="brand-one__single"><img src="/assets/images/brand/field-covered-palm-trees-grass-sunlight-blue-sky.jpg" alt="" /></div>
                   <div className="brand-one__single"><img src="/assets/images/brand/intro-1648040612.jpg" alt="" /></div>
                   <div className="brand-one__single"><img src="/assets/images/brand/istockphoto-905079548-170667a.jpg" alt="" /></div>
@@ -200,59 +213,31 @@ export default function Home() {
 
       {/*Unbeatable One Start*/}
       <section className="unbeatable-one">
-        <div className="unbeatable-one__bg jarallax" data-jarallax data-speed="0.2" data-imgPosition="50% 0%" style={{ backgroundImage: 'url(/assets/images/backgrounds/b4.webp)' }}></div>
+        <div className="unbeatable-one__bg jarallax" data-jarallax data-speed="0.2" data-imgposition="50% 0%" style={{ backgroundImage: 'url(/assets/images/backgrounds/b4.webp)' }}></div>
         <div className="row">
-          <div className="col-xl-1 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="100ms">
-            <div className="project-one__single">
-              <div className="project-one__inner">
-                <div className="project-one__arrow">
-                  <a href="#"><i className="icon-right-arrow"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div className="col-xl-1 col-lg-6 col-md-6"></div>
           <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="200ms">
             <div className="project-one__single">
               <div className="project-one__inner">
                 <center>
-                  <h2 className="section-title__title" style={{ color: 'white' }}>Mission</h2>
-                  <p className="mb-4" style={{ textAlign: 'justify', color: 'white' }}>Our mission is to champion sustainable agriculture in Uganda by producing premium-quality, organically grown food. We are committed to empowering local farmers, conserving the environment, and ensuring that every Ugandan family has access to safe, nutritious, and affordable food sourced directly from our farms in Wakiso District.</p>
+                  <h2 className="section-title__title" style={{ color: 'white' }}>For Owners</h2>
+                  <p className="mb-4" style={{ textAlign: 'justify', color: 'white' }}>See what each farm produced, spent and sold without waiting for someone to add up the notebooks. Compare this month with last, this greenhouse with the next, and know which animals and fields are paying their way. Decide who can see and change what, and see every change on the record.</p>
                 </center>
               </div>
             </div>
           </div>
-          <div className="col-xl-1 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="100ms">
-            <div className="project-one__single">
-              <div className="project-one__inner"></div>
-            </div>
-          </div>
-          <div className="col-xl-1 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="400ms">
-            <div className="project-one__single">
-              <div className="project-one__inner"></div>
-            </div>
-          </div>
+          <div className="col-xl-2 col-lg-6 col-md-6"></div>
           <div className="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="300ms">
             <div className="project-one__single">
               <div className="project-one__inner">
                 <center>
-                  <h2 className="section-title__title" style={{ color: 'white' }}>Vision</h2>
-                  <p className="mb-4" style={{ textAlign: 'justify', color: 'white' }}>Our vision is to become East Africa's most trusted and innovative agro-organic farm, setting the standard for sustainable food production across Uganda. We aspire to expand our operations, invest in cutting-edge agricultural technology, and inspire a new generation of Ugandan farmers to embrace organic, environmentally responsible farming.</p>
+                  <h2 className="section-title__title" style={{ color: 'white' }}>For Farm Teams</h2>
+                  <p className="mb-4" style={{ textAlign: 'justify', color: 'white' }}>Record the work where it happens, on a phone. Everyone sees today's tasks, who owns them and when they are due. Alerts reach the person who can act on them, and anything that needs doing becomes a task with a name on it, so nothing waits for the next meeting.</p>
                 </center>
-                <div className="project-one__arrow">
-                  <a href="#"><i className="icon-right-arrow"></i></a>
-                </div>
               </div>
             </div>
           </div>
-          <div className="col-xl-1 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="400ms">
-            <div className="project-one__single">
-              <div className="project-one__inner">
-                <div className="project-one__arrow">
-                  <a href="#"><i className="icon-right-arrow"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div className="col-xl-1 col-lg-6 col-md-6"></div>
         </div>
       </section>
       {/*Unbeatable One End*/}
@@ -265,27 +250,21 @@ export default function Home() {
             <div className="col-xl-6">
               <div className="healthy-food-one__left">
                 <div className="healthy-food-one__img">
-                  <img src="/assets/images/resources/g1.jpg" alt="" />
+                  <img src="/assets/images/backgrounds/d5.jpg" alt="" />
                 </div>
               </div>
             </div>
             <div className="col-xl-6">
               <div className="healthy-food-one__right">
-                <div className="section-title text-left">
-                  <span className="section-title__tagline">Authentic Organic Food</span>
-                  <h2 className="section-title__title">Fresh and Healthy Food for Flourishing Growth</h2>
-                  <div className="section-title__icon">
-                    <img src="/assets/images/icon/section-title-icon-1.png" alt="" />
-                  </div>
-                </div>
-                <p className="healthy-food-one__text">Uganda's equatorial climate and year-round rainfall create ideal growing conditions for a wide variety of crops and livestock. At Futz Agro Farms, we work in harmony with nature to bring you the freshest, most nutritious food grown right here in the heart of East Africa.</p>
+                <SectionTitle tagline="How It Works" title="From the first record to the full picture" />
+                <p className="healthy-food-one__text">Create your organisation, add your farm and invite your team. Start with what you already keep in a notebook, then connect sensors and equipment when you are ready. The gateway on site keeps working through internet outages and sends everything up when the connection comes back.</p>
                 <ul className="list-unstyled healthy-food-one__list">
                   <li className="healthy-food-one__single">
                     <div className="healthy-food-one__content">
                       <div className="healthy-food-one__icon">
                         <span><img src="/assets/images/icon/agriculture (1).png" alt="" /></span>
                       </div>
-                      <p className="healthy-food-one__title">Crop Collection</p>
+                      <p className="healthy-food-one__title">Record</p>
                     </div>
                   </li>
                   <li className="healthy-food-one__single">
@@ -293,7 +272,7 @@ export default function Home() {
                       <div className="healthy-food-one__icon">
                         <span><img src="/assets/images/icon/agriculture.png" alt="" /></span>
                       </div>
-                      <p className="healthy-food-one__title">Growth</p>
+                      <p className="healthy-food-one__title">Monitor</p>
                     </div>
                   </li>
                   <li className="healthy-food-one__single">
@@ -301,7 +280,7 @@ export default function Home() {
                       <div className="healthy-food-one__icon">
                         <span><img src="/assets/images/icon/agriculture (2).png" alt="" /></span>
                       </div>
-                      <p className="healthy-food-one__title">Upkeep</p>
+                      <p className="healthy-food-one__title">Decide</p>
                     </div>
                   </li>
                 </ul>
@@ -317,15 +296,15 @@ export default function Home() {
         <div className="container">
           <div className="call-one__inner wow fadeInUp" data-wow-delay="100ms">
             <div className="call-one__left">
-              <h3 className="call-one__content">Natural Goods</h3>
+              <h3 className="call-one__content">Free For One Farm</h3>
               <div className="call-one__icon">
-                <span>📞</span>
+                <span className="fa fa-leaf sf-call-icon"></span>
               </div>
             </div>
             <div className="call-one__right">
               <div className="call-one__contact-info">
-                <p>Talk To Futz Agro Farms</p>
-                <a href="tel:+256700123456">+256 700 123 456</a>
+                <p>1 farm · 5 people · 5 devices · 250 MB</p>
+                <a href={SIGN_UP}>Create your account &#8594;</a>
               </div>
             </div>
           </div>
@@ -345,8 +324,12 @@ export default function Home() {
               <div className="unbeatable-one__shape-two wow slideInRight" data-wow-delay="100ms" data-wow-duration="2500ms">
                 <img src="/assets/images/shapes/unbeatable-shape-2.png" alt="" className="float-bob-y" />
               </div>
-              <p className="unbeatable-one__tagline">We Offer Wellness Products</p>
-              <h3 className="unbeatable-one__title">Exceptional Organic and <br /> Agricultural Solutions</h3>
+              <p className="unbeatable-one__tagline">Farm Management Software</p>
+              <h3 className="unbeatable-one__title">Built For The Way <br /> East African Farms Work</h3>
+              <div className="sf-project-btns">
+                <a href={SIGN_UP} className="thm-btn sf-btn-yellow">Start Free <i><span>&#8594;</span></i></a>
+                <Link to="/pricing" className="thm-btn sf-btn-outline">See Pricing <i><span>&#8594;</span></i></Link>
+              </div>
             </div>
           </div>
         </div>
@@ -359,27 +342,21 @@ export default function Home() {
           <div className="row">
             <div className="col-xl-4 col-lg-5">
               <div className="contact-one__left">
-                <div className="section-title text-left">
-                  <span className="section-title__tagline">Contact Now</span>
-                  <h2 className="section-title__title mt-5">Get in touch now</h2>
-                  <div className="section-title__icon">
-                    <img src="/assets/images/icon/section-title-icon-1.png" alt="" />
-                  </div>
-                </div>
-                <p className="contact-one__text">We would love to hear from you. Whether you are a customer, retailer, or partner, our team at Futz Agro Farms in Wakiso District, Uganda is ready to assist. Reach out to us for farm tours, bulk orders, or any enquiries about our organic produce and livestock.</p>
+                <SectionTitle tagline="Contact Now" title="Talk to us about your farm" />
+                <p className="contact-one__text">Moving up a plan, connecting sensors and equipment, or working out whether SmartFarm fits the way you farm. Tell us what you keep and how many sites and people you have, and a person will reply.</p>
                 <ul className="list-unstyled contact-one__contact-list">
                   <li>
-                    <div className="icon"><span>📞</span></div>
+                    <div className="icon"><span className="fa fa-user"></span></div>
                     <div className="content">
-                      <p>Have Question?</p>
-                      <h4><a href="tel:+256700123456">Free +256 700 123 456</a></h4>
+                      <p>Rather try it first?</p>
+                      <h4><a href={SIGN_UP}>Start free for one farm</a></h4>
                     </div>
                   </li>
                   <li>
-                    <div className="icon"><span>&#x2709;</span></div>
+                    <div className="icon"><span className="fa fa-question"></span></div>
                     <div className="content">
-                      <p>Write Email</p>
-                      <h4><a href="mailto:info@futzagrofarms.co.ug">info@futzagrofarms.co.ug</a></h4>
+                      <p>Plans and limits</p>
+                      <h4><Link to="/pricing">See pricing</Link></h4>
                     </div>
                   </li>
                 </ul>
@@ -390,30 +367,7 @@ export default function Home() {
                 <div className="contact-one__bg float-bob-x" style={{ backgroundImage: 'url(/assets/images/shapes/contact-one-shape-1.png)' }}></div>
                 <div className="row">
                   <div className="contact-one__form-box">
-                    <form action="/assets/inc/sendemail.php" className="contact-one__form contact-one-validated" noValidate>
-                      <div className="row">
-                        <div className="col-xl-6 col-lg-6 col-md-6">
-                          <div className="contact-one__input-box">
-                            <input type="text" placeholder="Your Name" name="name" />
-                          </div>
-                        </div>
-                        <div className="col-xl-6 col-lg-6 col-md-6">
-                          <div className="contact-one__input-box">
-                            <input type="email" placeholder="Email Address" name="email" />
-                          </div>
-                        </div>
-                      </div>
-                      <div className="row">
-                        <div className="col-xl-12">
-                          <div className="contact-one__input-box text-message-box">
-                            <textarea name="message" placeholder="Write a Message"></textarea>
-                          </div>
-                          <div className="contact-one__btn-box">
-                            <button type="submit" className="thm-btn contact-one__btn">Send a Message <i><span>&#8594;</span></i></button>
-                          </div>
-                        </div>
-                      </div>
-                    </form>
+                    <ContactForm variant="one" />
                   </div>
                 </div>
               </div>
